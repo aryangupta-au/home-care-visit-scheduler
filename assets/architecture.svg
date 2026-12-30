@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="System architecture diagram">
+  <rect width="1200" height="640" fill="#f4f8f7"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0e5a4d">Architecture</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#17303a">
+    <!-- Clients -->
+    <rect x="60" y="110" width="300" height="120" rx="14" fill="#ffffff" stroke="#0e5a4d" stroke-width="2"/>
+    <text x="210" y="150" text-anchor="middle" font-weight="700">React + TypeScript</text>
+    <text x="210" y="180" text-anchor="middle">Coordinator roster board</text>
+    <text x="210" y="206" text-anchor="middle">Worker &amp; family portal views</text>
+    <!-- API -->
+    <rect x="450" y="90" width="320" height="170" rx="14" fill="#e8f3f0" stroke="#0e5a4d" stroke-width="2"/>
+    <text x="610" y="130" text-anchor="middle" font-weight="700">Node.js API (node:http)</text>
+    <text x="610" y="162" text-anchor="middle">Auth (scrypt + tokens) · RBAC</text>
+    <text x="610" y="190" text-anchor="middle">Validation · pagination · audit</text>
+    <text x="610" y="218" text-anchor="middle">REST routes · OpenAPI spec</text>
+    <!-- Domain -->
+    <rect x="450" y="320" width="320" height="190" rx="14" fill="#ffffff" stroke="#12836f" stroke-width="2"/>
+    <text x="610" y="358" text-anchor="middle" font-weight="700">Domain services</text>
+    <text x="610" y="390" text-anchor="middle">Recurrence expansion</text>
+    <text x="610" y="416" text-anchor="middle">Conflict + travel-time rules</text>
+    <text x="610" y="442" text-anchor="middle">Qualification / check expiry</text>
+    <text x="610" y="468" text-anchor="middle">Visit state machine · alerts</text>
+    <!-- Data -->
+    <rect x="860" y="110" width="300" height="120" rx="14" fill="#ffffff" stroke="#0e5a4d" stroke-width="2"/>
+    <text x="1010" y="150" text-anchor="middle" font-weight="700">PostgreSQL</text>
+    <text x="1010" y="180" text-anchor="middle">Schema · migrations · indexes</text>
+    <text x="1010" y="206" text-anchor="middle">Synthetic seed data</text>
+    <rect x="860" y="320" width="300" height="120" rx="14" fill="#ffffff" stroke="#12836f" stroke-width="2"/>
+    <text x="1010" y="360" text-anchor="middle" font-weight="700">Notification outbox</text>
+    <text x="1010" y="390" text-anchor="middle">Late / missed / incident alerts</text>
+    <text x="1010" y="416" text-anchor="middle">(SMS/email adapters in prod)</text>
+    <rect x="60" y="320" width="300" height="120" rx="14" fill="#ffffff" stroke="#12836f" stroke-width="2"/>
+    <text x="210" y="360" text-anchor="middle" font-weight="700">Docker Compose</text>
+    <text x="210" y="390" text-anchor="middle">API + PostgreSQL services</text>
+    <text x="210" y="416" text-anchor="middle">GitHub Actions CI · node:test</text>
+  </g>
+  <g stroke="#0e5a4d" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#0e5a4d"/></marker></defs>
+    <path d="M360 170 L445 170"/>
+    <path d="M610 260 L610 315"/>
+    <path d="M770 170 L855 170"/>
+    <path d="M770 400 L855 390"/>
+  </g>
+  <text x="600" y="590" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#5a6d68">Demo runs on an in-memory store; services talk to a store interface so PostgreSQL can replace it without changing domain rules.</text>
+</svg>

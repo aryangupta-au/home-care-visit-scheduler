@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: Home Care Visit Scheduler API
+  version: 1.0.0
+  description: >
+    Portfolio demo API for Australian home-care visit scheduling.
+    Synthetic data only — not for real care records.
+servers:
+  - url: http://localhost:4173
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Health check (public)
+      security: []
+      responses: { '200': { description: OK } }
+  /auth/login:
+    post:
+      summary: Log in and receive a bearer token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses: { '201': { description: Token issued }, '401': { description: Invalid credentials } }
+  /clients:
+    get:
+      summary: List clients (coordinator, paginated)
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: pageSize, in: query, schema: { type: integer } }
+        - { name: suburb, in: query, schema: { type: string } }
+      responses: { '200': { description: Paginated clients } }
+    post:
+      summary: Create a client (coordinator)
+      responses: { '201': { description: Client created }, '400': { description: Validation error } }
+  /care-plans:
+    get:
+      summary: List care plans (coordinator)
+      responses: { '200': { description: Paginated care plans } }
+    post:
+      summary: Create a care plan (coordinator)
+      responses: { '201': { description: Care plan created } }
+  /workers:
+    get:
+      summary: List support workers (coordinator)
+      responses: { '200': { description: Paginated workers } }
+    post:
+      summary: Create a support worker (coordinator)
+      responses: { '201': { description: Worker created } }
+  /workers/credentials/expiring:
+    get:
+      summary: Qualifications and checks expiring soon (coordinator)
+      responses: { '200': { description: Expiring credentials } }
+  /schedules:
+    post:
+      summary: Create a recurring visit schedule (coordinator)
+      responses: { '201': { description: Schedule created } }
+  /schedules/{id}/generate-visits:
+    post:
+      summary: Expand a schedule into visits for a date window (idempotent)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '201': { description: Visits generated } }
+  /visits:
+    get:
+      summary: List visits visible to the caller (role-filtered, paginated)
+      responses: { '200': { description: Paginated visits } }
+    post:
+      summary: Create a one-off visit (coordinator)
+      responses: { '201': { description: Visit created } }
+  /visits/{id}/suggested-workers:
+    get:
+      summary: Ranked worker suggestions with conflict reasons (coordinator)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: Suggestions } }
+  /visits/{id}/assign:
+    post:
+      summary: Assign a worker (blocked by conflicts, expiry, travel time)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '201': { description: Assigned }, '409': { description: Assignment conflicts } }
+  /visits/{id}/check-in:
+    post:
+      summary: Worker check-in (late arrivals are flagged)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '201': { description: Checked in }, '422': { description: Invalid transition or too early } }
+  /visits/{id}/check-out:
+    post:
+      summary: Worker check-out with optional note
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '201': { description: Visit completed } }
+  /alerts:
+    get:
+      summary: Late, missed, unassigned and credential alerts (coordinator)
+      responses: { '200': { description: Alerts } }
+  /incidents:
+    get:
+      summary: List incidents (coordinator)
+      responses: { '200': { description: Paginated incidents } }
+    post:
+      summary: Report an incident (coordinator or worker)
+      responses: { '201': { description: Incident reported } }
+  /portal/{clientId}:
+    get:
+      summary: Family/client portal view (own client only)
+      parameters: [{ name: clientId, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: Portal view }, '403': { description: Not your client record } }
+  /invoices/summary:
+    get:
+      summary: Invoicing-ready summary from completed visits (coordinator)
+      responses: { '200': { description: Summary with synthetic rates } }
+  /audit-log:
+    get:
+      summary: Audit trail (coordinator, paginated)
+      responses: { '200': { description: Audit entries } }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
